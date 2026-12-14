@@ -32,7 +32,7 @@ export default function Prestations() {
               {pricingPlans.map((plan) => (
                 <article
                   key={plan.name}
-                  className={`relative rounded-[2rem] border p-6 md:p-8 lg:p-9 ${
+                  className={`relative flex h-full flex-col rounded-[2rem] border p-6 md:p-8 lg:p-9 ${
                     plan.popular
                       ? "border-aqua bg-surface shadow-soft"
                       : "border-black/10"
@@ -42,7 +42,7 @@ export default function Prestations() {
                     {plan.name}
                   </h2>
 
-                  <p className="mt-2 text-sm leading-5 text-black/60 md:leading-6">
+                  <p className="mt-2 text-sm leading-5 text-black/60 md:min-h-12 md:leading-6">
                     {plan.desc}
                   </p>
 
@@ -58,21 +58,42 @@ export default function Prestations() {
                     </div>
                   </div>
 
-                  <ul className="space-y-3 md:space-y-4">
-                    {plan.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-3 text-sm leading-5"
-                      >
-                        <span className="text-aqua-dark">✓</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
+                  <ul className="mb-7 space-y-3 md:mb-9 md:space-y-4 lg:mb-10">
+                    {plan.items.map((item) => {
+                      const label =
+                        typeof item === "string" ? item : item.label;
+
+                      return (
+                        <li
+                          key={label}
+                          className="flex items-start gap-3 text-sm leading-5"
+                        >
+                          <span className="text-aqua-dark">✓</span>
+                          <div>
+                            <span>{label}</span>
+
+                            {typeof item !== "string" && (
+                              <ul className="mt-2 space-y-1">
+                                {item.items.map((subItem) => (
+                                  <li
+                                    key={subItem}
+                                    className="flex items-start gap-2 text-[13px] leading-5 text-black/60"
+                                  >
+                                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-aqua" />
+                                    <span>{subItem}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   <a
                     href="/contact"
-                    className="mt-7 block w-full rounded-full bg-ink px-6 py-4 text-center text-sm font-bold text-white transition hover:-translate-y-1 md:mt-9 lg:mt-10"
+                    className="mt-auto block w-full rounded-full bg-ink px-6 py-4 text-center text-sm font-bold text-white transition hover:-translate-y-1"
                   >
                     Demander un devis
                   </a>

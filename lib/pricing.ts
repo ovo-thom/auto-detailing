@@ -1,16 +1,18 @@
+export type PricingPlanItem = string | { label: string; items: string[] };
+
 export type PricingPlan = {
   name: string;
   price: string;
   desc: string;
-  items: string[];
+  items: PricingPlanItem[];
   popular?: boolean;
 };
 
 export const pricingPlans: PricingPlan[] = [
   {
     name: "Essentiel",
-    price: "69",
-    desc: "Pour un habitacle entretenu ou légèrement sale.",
+    price: "55",
+    desc: "Pour un habitacle légèrement sale.",
     items: [
       "Aspiration complète (habitacle et coffre)",
       "Aérations et recoins au pinceau",
@@ -27,7 +29,14 @@ export const pricingPlans: PricingPlan[] = [
     popular: true,
     items: [
       "Tout l’Essentiel",
-      "Nettoyage des sièges : injection-extraction (tissu) ou nettoyage adapté (cuir, Alcantara)",
+      {
+        label: "Sièges, selon leur matière :",
+        items: [
+          "Tissu : injection-extraction",
+          "Cuir : nettoyage et soin nourrissant",
+          "Alcantara : nettoyage adapté",
+        ],
+      },
       "Injection-extraction des tapis et moquettes",
       "Détachage ciblé",
       "Nettoyage des ceintures",
@@ -39,10 +48,11 @@ export const pricingPlans: PricingPlan[] = [
     desc: "Pour un résultat proche du neuf.",
     items: [
       "Tout l’Approfondi",
-      "Traitement et protection du cuir (si équipé)",
+      "Protection des textiles contre les taches",
+      "Protection du cuir",
       "Protection des plastiques",
       "Rails et dessous des sièges",
-      "Encadrements et joints de portes",
+      "Montants, encadrements et joints de portes",
     ],
   },
 ];

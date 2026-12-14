@@ -5,21 +5,25 @@ import {
   BeakerIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline";
+import { pricingPlans } from "@/lib/pricing";
+
+const [essentiel, approfondi, complet] = pricingPlans;
+
 const items = [
   {
     icon: SparklesIcon,
-    title: "Nettoyage intérieur",
-    text: "Aspiration complète, nettoyage des plastiques, vitres, coffre et finitions soignées.",
+    plan: essentiel,
+    text: "Aspiration complète, plastiques, vitres, coffre et finitions soignées.",
   },
   {
     icon: BeakerIcon,
-    title: "Rénovation textile",
-    text: "Injection-extraction des sièges, tapis et moquettes pour éliminer les saletés incrustées.",
+    plan: approfondi,
+    text: "Sièges, tapis et moquettes traités en profondeur pour éliminer les saletés incrustées.",
   },
   {
     icon: ShieldCheckIcon,
-    title: "Nettoyage complet",
-    text: "Le nettoyage le plus complet pour retrouver un habitacle propre jusque dans les moindres détails.",
+    plan: complet,
+    text: "Textiles, cuir et plastiques protégés pour un habitacle soigné jusque dans les moindres détails.",
   },
 ];
 export default function ServicesPreview() {
@@ -33,16 +37,19 @@ export default function ServicesPreview() {
           </Link>
         </div>
         <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {items.map(({ icon: Icon, ...x }) => (
+          {items.map(({ icon: Icon, plan, ...x }) => (
             <div
-              key={x.title}
+              key={plan.name}
               className="group rounded-3xl border border-black/10 p-7 transition duration-300 hover:-translate-y-2 hover:border-aqua/60 hover:shadow-soft"
             >
               <div className="flex items-center justify-between">
                 <Icon className="h-8 w-8 md:h-9 lg:w-9 text-aqua-dark" />
+                <span className="text-sm font-bold text-aqua-dark">
+                  dès {plan.price} €
+                </span>
               </div>
               <h3 className="mt-5 md:mt-10 lg:mt-12 font-display text-2xl font-bold">
-                {x.title}
+                {plan.name}
               </h3>
               <p className="mt-3 text-sm leading-6 text-black/60">{x.text}</p>
             </div>
