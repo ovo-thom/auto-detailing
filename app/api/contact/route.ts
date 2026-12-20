@@ -30,6 +30,7 @@ export async function POST(request: Request) {
     const { data: emailData, error } = await resend.emails.send({
       from: `Flow Detailing <${contactFromEmail}>`,
       to: [contactEmail],
+      replyTo: email,
       subject: `Nouvelle demande de ${name}`,
       react: EmailTemplate({
         name,
