@@ -1,4 +1,7 @@
 import PageHero from "@/components/ui/PageHero";
+import HexLayer from "@/components/ui/HexLayer";
+import Arrow from "@/components/ui/Arrow";
+import Reveal from "@/components/ui/Reveal";
 import ContactForm from "@/components/sections/ContactForm";
 import { MapPinIcon } from "@heroicons/react/24/outline";
 import { contactInfos, whatsappUrl } from "@/lib/contactData";
@@ -61,9 +64,9 @@ export default function Contact() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-10 inline-flex w-full items-center justify-center rounded-2xl bg-[#25D366] px-6 py-4 text-sm font-bold text-ink transition hover:-translate-y-1"
+              className="mt-10 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#25D366] px-6 py-4 text-sm font-bold text-ink transition hover:-translate-y-1"
             >
-              Discuter sur WhatsApp →
+              Discuter sur WhatsApp <Arrow />
             </a>
           </aside>
 
@@ -72,7 +75,7 @@ export default function Contact() {
       </section>
 
       <section className="bg-ink py-16 text-white">
-        <div className="container-site grid gap-8 md:grid-cols-2 md:items-center">
+        <Reveal className="container-site grid gap-8 md:grid-cols-2 md:items-center">
           <div>
             <p className="eyebrow !text-aqua">Zone d’intervention</p>
 
@@ -88,14 +91,15 @@ export default function Contact() {
             </p>
           </div>
 
-          <div className="hex-bg grid min-h-52 place-items-center rounded-3xl border border-white/10 bg-white/5 md:min-h-64">
+          <div className="hex-bg relative grid min-h-52 place-items-center rounded-3xl border border-white/10 bg-white/5 md:min-h-64">
+            <HexLayer />
             <div className="relative grid h-32 w-32 place-items-center rounded-full border border-aqua/30 md:h-40 md:w-40">
               <div className="grid h-20 w-20 place-items-center rounded-full bg-aqua/15 md:h-24 md:w-24">
                 <MapPinIcon className="h-9 text-aqua md:h-10" />
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
 import BeforeAfter from "@/components/ui/BeforeAfter";
+import Reveal from "@/components/ui/Reveal";
 import Cta from "@/components/sections/Cta";
 
 import {
@@ -30,59 +31,61 @@ export default function Realisations() {
       <section className="section-pad">
         <div className="container-site">
           <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3 xl:gap-10">
-            {comparisonProjects.map((project) => (
-              <BeforeAfter
-                key={project.name}
-                before={project.before}
-                after={project.after}
-                label={project.name}
-                subtitle={project.subtitle}
-              />
+            {comparisonProjects.map((project, i) => (
+              <Reveal key={project.name} delay={i * 100}>
+                <BeforeAfter
+                  before={project.before}
+                  after={project.after}
+                  label={project.name}
+                  subtitle={project.subtitle}
+                />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-pad bg-surface">
+      <section className="section-pad bg-ink text-white">
         <div className="container-site">
-          <div className="mb-9 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end md:gap-5">
+          <Reveal className="mb-9 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end md:gap-5">
             <div>
-              <p className="eyebrow">Journal d’atelier</p>
+              <p className="eyebrow !text-aqua">Journal d’atelier</p>
 
               <h2 className="display text-3xl sm:text-4xl md:text-5xl xl:text-6xl">
                 Dernières transformations.
               </h2>
             </div>
 
-            <p className="max-w-sm text-sm leading-6 text-black/60">
+            <p className="max-w-sm text-sm leading-6 text-white/60">
               Chaque galerie documente l’état initial, les étapes clés et les
               finitions obtenues.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid auto-rows-[220px] gap-4 md:auto-rows-[240px] md:grid-cols-2 xl:grid-cols-3 xl:gap-5">
             {galleryPhotos.map((photo, i) => (
-              <figure
+              <Reveal
                 key={photo.src}
-                className={`group relative overflow-hidden rounded-3xl ${
-                  i === 0 || i === 4 ? "xl:row-span-2" : ""
-                }`}
+                delay={(i % 3) * 100}
+                className={i === 0 ? "md:row-span-2" : ""}
               >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover transition duration-700 group-hover:scale-105"
-                />
-              </figure>
+                <figure className="group relative h-full overflow-hidden rounded-3xl">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
+                </figure>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       <section className="section-pad">
-        <div className="container-site mb-10 max-w-3xl md:mb-12 lg:mb-14">
+        <Reveal className="container-site mb-10 max-w-3xl md:mb-12 lg:mb-14">
           <p className="eyebrow">Ma méthode</p>
 
           <h2 className="display text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
@@ -94,11 +97,15 @@ export default function Realisations() {
             pour nettoyer efficacement l’habitacle tout en respectant les
             différentes surfaces.
           </p>
-        </div>
+        </Reveal>
 
         <div className="container-site grid gap-7 md:grid-cols-2 xl:grid-cols-3 xl:gap-8">
-          {detailingSteps.map((step) => (
-            <div key={step.id} className="border-t border-black/15 pt-6">
+          {detailingSteps.map((step, i) => (
+            <Reveal
+              key={step.id}
+              delay={i * 100}
+              className="border-t border-black/15 pt-6"
+            >
               <span className="text-xs font-bold text-aqua-dark">
                 {step.id}
               </span>
@@ -110,7 +117,7 @@ export default function Realisations() {
               <p className="mt-3 text-sm leading-6 text-black/60">
                 {step.description}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { PaintBrushIcon } from "@heroicons/react/24/outline";
+import HexLayer from "@/components/ui/HexLayer";
 
 export default function PageHero({
   eyebrow,
@@ -13,7 +14,9 @@ export default function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden border-b border-black/5 bg-surface">
-      <div className="hex-bg absolute right-0 top-0 h-full w-1/3 opacity-80" />
+      <div className="hex-bg absolute right-0 top-0 h-full w-1/3 opacity-80">
+        <HexLayer glow />
+      </div>
       <div className="container-site relative py-12 md:py-16 lg:py-24">
         <h1 className="eyebrow">
           <PaintBrushIcon

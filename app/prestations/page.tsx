@@ -1,4 +1,5 @@
 import PageHero from "@/components/ui/PageHero";
+import Reveal from "@/components/ui/Reveal";
 import Cta from "@/components/sections/Cta";
 import PricingFaq from "@/components/sections/PricingFaq";
 import { pageMetadata } from "@/lib/metadata";
@@ -10,8 +11,7 @@ import {
 
 export const metadata = pageMetadata({
   title: "Tarifs nettoyage intérieur voiture à Saint-Nicolas",
-  description:
-    "Formules de nettoyage intérieur à Saint-Nicolas, près de Liège, à partir de 69 € : aspiration, injection-extraction, sièges et détachage. Options à la carte.",
+  description: `Formules de nettoyage intérieur à Saint-Nicolas, près de Liège, à partir de ${pricingPlans[0].price} € : aspiration, injection-extraction, sièges et détachage. Options à la carte.`,
   path: "/prestations",
 });
 
@@ -29,80 +29,83 @@ export default function Prestations() {
         <div className="container-site">
           <div className="mx-auto max-w-6xl">
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {pricingPlans.map((plan) => (
-                <article
-                  key={plan.name}
-                  className={`relative flex h-full flex-col rounded-[2rem] border p-6 md:p-8 lg:p-9 ${
-                    plan.popular
-                      ? "border-aqua bg-surface shadow-soft"
-                      : "border-black/10"
-                  }`}
-                >
-                  <h2 className="font-display text-2xl font-bold md:text-2xl lg:text-3xl">
-                    {plan.name}
-                  </h2>
-
-                  <p className="mt-2 text-sm leading-5 text-black/60 md:min-h-12 md:leading-6">
-                    {plan.desc}
-                  </p>
-
-                  <div className="my-5 border-y border-black/10 py-5 md:my-7 md:py-6 lg:my-8 lg:py-7">
-                    <div className="flex items-end gap-1">
-                      <span className="font-display text-[22px] font-bold md:text-4xl lg:text-5xl">
-                        {plan.price}€
-                      </span>
-
-                      <span className="mb-1 text-xs text-black/60">
-                        à partir de
-                      </span>
-                    </div>
-                  </div>
-
-                  <ul className="mb-7 space-y-3 md:mb-9 md:space-y-4 lg:mb-10">
-                    {plan.items.map((item) => {
-                      const label =
-                        typeof item === "string" ? item : item.label;
-
-                      return (
-                        <li
-                          key={label}
-                          className="flex items-start gap-3 text-sm leading-5"
-                        >
-                          <span className="text-aqua-dark">✓</span>
-                          <div>
-                            <span>{label}</span>
-
-                            {typeof item !== "string" && (
-                              <ul className="mt-2 space-y-1">
-                                {item.items.map((subItem) => (
-                                  <li
-                                    key={subItem}
-                                    className="flex items-start gap-2 text-[13px] leading-5 text-black/60"
-                                  >
-                                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-aqua" />
-                                    <span>{subItem}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            )}
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-
-                  <a
-                    href="/contact"
-                    className="mt-auto block w-full rounded-full bg-ink px-6 py-4 text-center text-sm font-bold text-white transition hover:-translate-y-1"
+              {pricingPlans.map((plan, i) => (
+                <Reveal key={plan.name} delay={i * 100}>
+                  <article
+                    className={`relative flex h-full flex-col rounded-[2rem] border p-6 md:p-8 lg:p-9 ${
+                      plan.popular
+                        ? "border-aqua bg-surface shadow-soft"
+                        : "border-black/10"
+                    }`}
                   >
-                    Demander un devis
-                  </a>
-                </article>
+                    <h2 className="font-display text-2xl font-bold md:text-2xl lg:text-3xl">
+                      {plan.name}
+                    </h2>
+
+                    <p className="mt-2 text-sm leading-5 text-black/60 md:min-h-12 md:leading-6">
+                      {plan.desc}
+                    </p>
+
+                    <div className="my-5 border-y border-black/10 py-5 md:my-7 md:py-6 lg:my-8 lg:py-7">
+                      <div className="flex items-end gap-1">
+                        <span className="font-display text-[22px] font-bold md:text-4xl lg:text-5xl">
+                          {plan.price}€
+                        </span>
+
+                        <span className="mb-1 text-xs text-black/60">
+                          à partir de
+                        </span>
+                      </div>
+                    </div>
+
+                    <ul className="mb-7 space-y-3 md:mb-9 md:space-y-4 lg:mb-10">
+                      {plan.items.map((item) => {
+                        const label =
+                          typeof item === "string" ? item : item.label;
+
+                        return (
+                          <li
+                            key={label}
+                            className="flex items-start gap-3 text-sm leading-5"
+                          >
+                            <span className="text-aqua-dark">✓</span>
+                            <div>
+                              <span>{label}</span>
+
+                              {typeof item !== "string" && (
+                                <ul className="mt-2 space-y-1">
+                                  {item.items.map((subItem) => (
+                                    <li
+                                      key={subItem}
+                                      className="flex items-start gap-2 text-[13px] leading-5 text-black/60"
+                                    >
+                                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-aqua" />
+                                      <span>{subItem}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+
+                    <a
+                      href="/contact"
+                      className="mt-auto block w-full rounded-full bg-ink px-6 py-4 text-center text-sm font-bold text-white transition hover:-translate-y-1"
+                    >
+                      Demander un devis
+                    </a>
+                  </article>
+                </Reveal>
               ))}
             </div>
 
-            <div className="mt-14">
-              <p className="eyebrow before:hidden">Selon la taille du véhicule</p>
+            <Reveal className="mt-14">
+              <p className="eyebrow before:hidden">
+                Selon la taille du véhicule
+              </p>
 
               <p className="-mt-3 text-sm leading-6 text-black/60">
                 Supplément ajouté au prix de la formule choisie.
@@ -124,9 +127,9 @@ export default function Prestations() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
 
-            <div className="mt-14 rounded-[2rem] border border-black/10 bg-surface px-8 py-8 md:px-12 md:py-12">
+            <Reveal className="mt-14 rounded-[2rem] border border-black/10 bg-surface px-8 py-8 md:px-12 md:py-12">
               <div className="grid gap-6 md:gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
                 <div>
                   <p className="eyebrow before:hidden">Le soin du détail</p>
@@ -182,13 +185,13 @@ export default function Prestations() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
       <section className="section-pad bg-ink text-white">
-        <div className="container-site">
+        <Reveal className="container-site">
           <p className="mb-6 text-[11px] sm:text-xs font-bold uppercase tracking-[.24em] text-aqua">
             À la carte
           </p>
@@ -225,7 +228,7 @@ export default function Prestations() {
             véhicule avant le rendez-vous. Un supplément peut s&apos;appliquer
             en cas de salissure importante.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       <PricingFaq />

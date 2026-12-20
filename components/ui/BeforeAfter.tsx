@@ -47,14 +47,14 @@ export default function BeforeAfter({
         <div className="absolute bottom-4 left-4 rounded-full bg-ink/80 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
           Avant
         </div>
-        <div className="absolute bottom-4 right-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
+        <div className="absolute bottom-4 right-4 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-ink">
           Après
         </div>
         <div
           className="pointer-events-none absolute bottom-0 top-0 w-px bg-white"
           style={{ left: `${pos}%` }}
         >
-          <span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-sm shadow">
+          <span className="absolute left-1/2 top-1/2 grid h-10 w-10 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-sm text-ink shadow">
             ↔
           </span>
         </div>

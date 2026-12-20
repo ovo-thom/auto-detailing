@@ -3,6 +3,9 @@ import Image from "next/image";
 import ServicesPreview from "@/components/sections/ServicesPreview";
 import BeforeAfter from "@/components/ui/BeforeAfter";
 import SectionTitle from "@/components/ui/SectionTitle";
+import HexLayer from "@/components/ui/HexLayer";
+import Arrow from "@/components/ui/Arrow";
+import Reveal from "@/components/ui/Reveal";
 import Cta from "@/components/sections/Cta";
 import { MapPinIcon, SparklesIcon } from "@heroicons/react/24/outline";
 import { homeImages as img } from "@/lib/images";
@@ -29,7 +32,9 @@ export default function Home() {
             className="object-cover opacity-55"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent" />
-          <div className="hex-bg absolute right-0 top-0 h-full w-1/3" />
+          <div className="hex-bg absolute right-0 top-0 h-full w-1/3">
+            <HexLayer glow />
+          </div>
           <div className="relative flex min-h-[560px] max-w-3xl flex-col justify-center px-7 py-14 text-white md:min-h-[520px] md:px-12 md:py-16 lg:min-h-[650px] lg:px-16 lg:py-20">
             <h1 className="mb-6 text-[11px] md:text-xs font-semibold md:font-bold uppercase tracking-[.26em] text-aqua">
               Nettoyage intérieur de voiture à Saint-Nicolas, près de Liège
@@ -46,9 +51,9 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="rounded-full bg-aqua px-6 py-3.5 text-sm font-bold text-ink transition hover:-translate-y-1"
+                className="water-shine relative overflow-hidden rounded-full bg-aqua px-6 py-3.5 text-sm font-bold text-ink transition hover:-translate-y-1"
               >
-                Obtenir un devis →
+                Obtenir un devis <Arrow />
               </Link>
               <Link
                 href="/realisations"
@@ -93,28 +98,32 @@ export default function Home() {
         </div>
       </section>
       <ServicesPreview />
-      <section className="section-pad bg-surface">
+      <section className="section-pad bg-ink text-white">
         <div className="container-site">
-          <SectionTitle
-            eyebrow="Avant / Après"
-            title="Le détail change tout."
-            text="Faites glisser le curseur pour voir le travail réalisé."
-          />
+          <Reveal>
+            <SectionTitle
+              dark
+              eyebrow="Avant / Après"
+              title="Le détail change tout."
+              text="Faites glisser le curseur pour voir le travail réalisé."
+            />
+          </Reveal>
           <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {img.comparisons.map((item) => (
-              <BeforeAfter
-                key={item.label}
-                before={item.before}
-                after={item.after}
-                label={item.label}
-              />
+            {img.comparisons.map((item, i) => (
+              <Reveal key={item.label} delay={i * 100}>
+                <BeforeAfter
+                  before={item.before}
+                  after={item.after}
+                  label={item.label}
+                />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
-      <section className="section-pad overflow-hidden">
+      <section className="section-pad overflow-hidden bg-surface">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
-          <div className="relative">
+          <Reveal className="relative">
             <Image
               src={img.workMethodImage}
               alt="Habitacle propre d’une Volkswagen Golf 8 après nettoyage intérieur"
@@ -136,8 +145,8 @@ export default function Home() {
                 fait à la main
               </span>
             </div>
-          </div>
-          <div className="lg:pl-12">
+          </Reveal>
+          <Reveal className="lg:pl-12" delay={100}>
             <SectionTitle
               eyebrow="Pourquoi Flow Detailing"
               title="De la patience. De la précision."
@@ -157,7 +166,7 @@ export default function Home() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
       <Cta

@@ -3,13 +3,14 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { pricingFaq } from "@/lib/pricing";
+import Reveal from "@/components/ui/Reveal";
 
 export default function PricingFaq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
     <section className="section-pad">
-      <div className="container-site">
+      <Reveal className="container-site">
         <p className="eyebrow">Questions fréquentes</p>
 
         <h2 className="display text-3xl sm:text-4xl lg:text-5xl">
@@ -56,7 +57,7 @@ export default function PricingFaq() {
             );
           })}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -2,6 +2,7 @@
 
 import { serviceOptions } from "@/lib/contactData";
 import { useState } from "react";
+import Arrow from "@/components/ui/Arrow";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -217,7 +218,7 @@ export default function ContactForm() {
       </label>
 
       <button className="btn-primary mt-7 w-full" type="submit">
-        Envoyer ma demande →
+        Envoyer ma demande <Arrow />
       </button>
 
       {isSuccess && (
