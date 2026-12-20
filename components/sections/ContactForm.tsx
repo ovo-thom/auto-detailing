@@ -12,6 +12,7 @@ export default function ContactForm() {
     service: "Je souhaite être conseillé",
     message: "",
     consent: false,
+    extraInfo: "",
   });
 
   const [error, setError] = useState("");
@@ -64,6 +65,26 @@ export default function ContactForm() {
       onSubmit={handleSubmit}
       className="rounded-[2rem] border border-black/10 bg-white p-6 shadow-soft md:p-10"
     >
+      {/* Champ piège anti-robots, invisible pour les visiteurs */}
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label>
+          Ne pas remplir
+          <input
+            name="extraInfo"
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                extraInfo: e.target.value,
+              })
+            }
+            value={formData.extraInfo}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
+
       <div className="grid gap-6 md:grid-cols-2">
         <label className="text-sm font-bold">
           Nom complet
@@ -168,6 +189,7 @@ export default function ContactForm() {
               })
             }
             rows={5}
+            maxLength={5000}
             required
             value={formData.message}
             placeholder="Décrivez brièvement l’état de l’habitacle et vos besoins (taches, poils d’animaux, sellerie…)."

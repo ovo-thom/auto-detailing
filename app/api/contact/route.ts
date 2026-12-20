@@ -4,9 +4,37 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const isFilled = (value: unknown, maxLength: number): value is string =>
+  typeof value === "string" &&
+  value.trim().length > 0 &&
+  value.length <= maxLength;
+
+const isValidRequest = (data: Record<string, unknown>) =>
+  isFilled(data.name, 200) &&
+  isFilled(data.phone, 50) &&
+  data.phone.replace(/\D/g, "").length >= 9 &&
+  isFilled(data.email, 254) &&
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) &&
+  isFilled(data.vehicle, 200) &&
+  isFilled(data.service, 200) &&
+  isFilled(data.message, 5000) &&
+  data.consent === true;
+
 export async function POST(request: Request) {
   try {
     const data = await request.json();
+
+    // Champ piège rempli : on simule un succès pour ne pas alerter le robot.
+    if (data.extraInfo) {
+      return NextResponse.json({ success: true, message: "Demande envoyée" });
+    }
+
+    if (!isValidRequest(data)) {
+      return NextResponse.json(
+        { success: false, message: "Demande invalide" },
+        { status: 400 },
+      );
+    }
 
     const { name, phone, email, vehicle, service, message } = data;
 
