@@ -47,6 +47,7 @@ export default function Header() {
           className="xl:hidden"
           onClick={() => setOpen(!open)}
           aria-label="Menu"
+          aria-expanded={open}
         >
           {open ? (
             <XMarkIcon className="h-7 w-7" />
@@ -68,6 +69,14 @@ export default function Header() {
               {label}
             </Link>
           ))}
+
+          <Link
+            href="/contact"
+            onClick={() => setOpen(false)}
+            className="btn-primary mt-1 self-start"
+          >
+            Demander un devis
+          </Link>
         </nav>
       )}
     </header>

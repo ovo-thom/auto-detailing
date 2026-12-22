@@ -2,37 +2,66 @@
 
 import { serviceOptions } from "@/lib/contactData";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import Arrow from "@/components/ui/Arrow";
+import {
+  CheckCircleIcon,
+  ExclamationCircleIcon,
+} from "@heroicons/react/24/outline";
+
+const initialForm = {
+  name: "",
+  phone: "",
+  email: "",
+  vehicle: "",
+  service: "Je souhaite être conseillé",
+  message: "",
+  consent: false,
+  extraInfo: "",
+};
+
+const sendError =
+  "L’envoi n’a pas abouti. Réessayez dans un instant, ou contactez-moi par téléphone ou WhatsApp.";
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    vehicle: "",
-    service: "Je souhaite être conseillé",
-    message: "",
-    consent: false,
-    extraInfo: "",
-  });
+  const [formData, setFormData] = useState(initialForm);
+  const [phoneError, setPhoneError] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "success">("idle");
 
-  const [error, setError] = useState("");
-  const [isSuccess, setIsSuccess] = useState(false);
+  const isSending = status === "sending";
+
+  // Laisse le temps de lire la confirmation, puis la retire.
+  useEffect(() => {
+    if (status !== "success") return;
+
+    const timer = setTimeout(() => setStatus("idle"), 8000);
+
+    return () => clearTimeout(timer);
+  }, [status]);
+
+  // Le client recommence à écrire : les anciens messages ne le concernent plus.
+  const clearMessages = () => {
+    if (status === "success") setStatus("idle");
+    setSubmitError("");
+  };
 
   const handleSubmit = async (e: React.SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const phoneDigits = formData.phone.replace(/\D/g, "");
+    if (isSending) return;
 
-    if (phoneDigits.length < 9) {
-      setError("Veuillez entrer un numéro de téléphone valide.");
-      setIsSuccess(false);
+    setSubmitError("");
+
+    if (formData.phone.replace(/\D/g, "").length < 9) {
+      setPhoneError("Veuillez entrer un numéro de téléphone valide.");
+      setStatus("idle");
       return;
     }
 
-    setError("");
-    setIsSuccess(false);
+    setPhoneError("");
+    setStatus("sending");
 
     try {
       const response = await fetch("/api/contact", {
@@ -43,28 +72,23 @@ export default function ContactForm() {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
-
-      console.log(data);
-
       if (!response.ok) {
-        setError("Une erreur est survenue lors de l’envoi.");
-        setIsSuccess(false);
-        return;
+        throw new Error(`Réponse ${response.status}`);
       }
 
-      setIsSuccess(true);
+      setFormData(initialForm);
+      setStatus("success");
     } catch (error) {
       console.error(error);
-
-      setError("Une erreur est survenue lors de l’envoi.");
-      setIsSuccess(false);
+      setSubmitError(sendError);
+      setStatus("idle");
     }
   };
 
   return (
     <form
       onSubmit={handleSubmit}
+      onChange={clearMessages}
       className="rounded-[2rem] border border-black/10 bg-white p-6 shadow-soft md:p-10"
     >
       {/* Champ piège anti-robots, invisible pour les visiteurs */}
@@ -121,8 +145,10 @@ export default function ContactForm() {
             placeholder="+32 ..."
             className="mt-2 w-full rounded-xl border border-black/10 bg-surface px-4 py-3.5 font-normal outline-none focus:border-aqua"
           />
-          {error && (
-            <p className="mt-2 text-xs font-normal text-red-500">{error}</p>
+          {phoneError && (
+            <p className="mt-2 text-xs font-normal text-red-600">
+              {phoneError}
+            </p>
           )}
         </label>
 
@@ -228,15 +254,75 @@ export default function ContactForm() {
         </span>
       </label>
 
-      <button className="btn-primary mt-7 w-full" type="submit">
-        Envoyer ma demande <Arrow />
+      <button
+        className="btn-primary mt-7 w-full disabled:pointer-events-none disabled:opacity-70"
+        type="submit"
+        disabled={isSending}
+      >
+        {isSending ? (
+          <>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4 animate-spin"
+              fill="none"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="9"
+                stroke="currentColor"
+                strokeOpacity=".3"
+                strokeWidth="3"
+              />
+              <path
+                d="M21 12a9 9 0 0 0-9-9"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+            Envoi en cours…
+          </>
+        ) : (
+          <>
+            Envoyer ma demande <Arrow />
+          </>
+        )}
       </button>
 
-      {isSuccess && (
-        <p className="mt-3 text-center text-sm font-normal text-green-500">
-          Votre demande a bien été envoyée. Je vous répondrai dès que possible.
-        </p>
-      )}
+      <div aria-live="polite">
+        <AnimatePresence>
+          {status === "success" && (
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className="mt-4 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-6 text-emerald-900"
+            >
+              <CheckCircleIcon
+                aria-hidden="true"
+                className="h-6 w-6 shrink-0 text-emerald-600"
+              />
+              <span>
+                <b>Demande envoyée, merci !</b> Je vous réponds au plus vite,
+                par téléphone ou par e-mail.
+              </span>
+            </motion.p>
+          )}
+        </AnimatePresence>
+
+        {submitError && (
+          <p className="mt-4 flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-800">
+            <ExclamationCircleIcon
+              aria-hidden="true"
+              className="h-6 w-6 shrink-0 text-red-600"
+            />
+            <span>{submitError}</span>
+          </p>
+        )}
+      </div>
     </form>
   );
 }
