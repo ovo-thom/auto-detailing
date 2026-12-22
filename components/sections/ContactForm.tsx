@@ -1,6 +1,7 @@
 "use client";
 
 import { serviceOptions } from "@/lib/contactData";
+import Link from "next/link";
 import { useState } from "react";
 import Arrow from "@/components/ui/Arrow";
 
@@ -213,8 +214,18 @@ export default function ContactForm() {
           required
           className="accent-aqua"
         />
-        J’accepte que mes informations soient utilisées pour répondre à ma
-        demande.
+        <span>
+          J’accepte que mes informations soient utilisées pour répondre à ma
+          demande (
+          <Link
+            href="/mentions-legales#confidentialite"
+            target="_blank"
+            className="font-semibold text-aqua-dark underline"
+          >
+            en savoir plus
+          </Link>
+          ).
+        </span>
       </label>
 
       <button className="btn-primary mt-7 w-full" type="submit">

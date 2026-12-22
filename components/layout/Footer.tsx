@@ -57,8 +57,18 @@ export default function Footer() {
           </p>
         </div>
       </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/55">
-        © 2026 Flow Detailing · Tous droits réservés
+      <div className="border-t border-white/10 py-5 text-xs text-white/55">
+        <div className="container-site flex flex-col items-center gap-3 text-center md:flex-row md:justify-between">
+          <p>© 2026 Flow Detailing · Tous droits réservés</p>
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link href="/mentions-legales" className="hover:text-aqua">
+              Mentions légales & confidentialité
+            </Link>
+            <Link href="/conditions-generales" className="hover:text-aqua">
+              Conditions générales
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
