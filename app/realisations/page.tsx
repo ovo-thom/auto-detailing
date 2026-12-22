@@ -57,8 +57,7 @@ export default function Realisations() {
             </div>
 
             <p className="max-w-sm text-sm leading-6 text-white/60">
-              Chaque galerie documente l’état initial, les étapes clés et les
-              finitions obtenues.
+              Des habitacles tels que je les rends à leur propriétaire.
             </p>
           </Reveal>
 
@@ -89,7 +88,7 @@ export default function Realisations() {
           <p className="eyebrow">Ma méthode</p>
 
           <h2 className="display text-3xl sm:text-4xl md:text-5xl lg:text-6xl">
-            Chaque détail compte.
+            Trois étapes, aucun raccourci.
           </h2>
 
           <p className="mt-4 max-w-2xl text-sm leading-6 text-black/60 md:mt-5 md:text-base md:leading-7">

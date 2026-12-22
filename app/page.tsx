@@ -81,20 +81,6 @@ export default function Home() {
               </span>
             </div>
           </div>
-          {/* <div className="absolute bottom-7 right-8 hidden gap-8 text-white md:flex">
-            <div>
-              <b className="font-display text-2xl">250+</b>
-              <span className="block text-[10px] uppercase tracking-widest text-white/50">
-                véhicules traités
-              </span>
-            </div>
-            <div>
-              <b className="font-display text-2xl">4.9/5</b>
-              <span className="block text-[10px] uppercase tracking-widest text-white/50">
-                avis clients
-              </span>
-            </div>
-          </div> */}
         </div>
       </section>
       <ServicesPreview />

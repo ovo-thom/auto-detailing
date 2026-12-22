@@ -13,7 +13,7 @@ export const homeImages = {
       after: "/images/after/fiat500-apres.webp",
     },
     {
-      label: "Utilitaire Fiat · Habitacle avant",
+      label: "Fiat Doblò · Habitacle avant",
       before: "/images/before/camionette-avant.webp",
       after: "/images/after/camionette-apres.webp",
     },
