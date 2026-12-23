@@ -23,6 +23,8 @@ export default function Contact() {
         title="Parlons de"
         accent="votre véhicule."
         text="Décrivez-moi l’état de votre véhicule et vos besoins. Je vous conseillerai la prestation la plus adaptée et vous communiquerai une estimation personnalisée."
+        tone="night"
+        hexEffect="pulse"
       />
 
       <section className="section-pad">

@@ -12,6 +12,8 @@ export default {
         "aqua-dark": "#067F7D",
         mist: "#E9F9F8",
         surface: "#EDF3F3",
+        petrol: "#0E2A30",
+        night: "#0F1A2B",
       },
       fontFamily: {
         sans: ["var(--font-figtree)", "Arial", "sans-serif"],

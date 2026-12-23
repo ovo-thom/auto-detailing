@@ -24,8 +24,14 @@ export default function Realisations() {
       <PageHero
         eyebrow="Réalisations de nettoyage intérieur"
         title="Des résultats qui"
-        accent="parlent d’eux-mêmes."
+        accent={
+          <>
+            parlent <span className="whitespace-nowrap">d’eux-mêmes.</span>
+          </>
+        }
         text="Découvrez quelques transformations réalisées sur des véhicules aux états et besoins différents. Chaque intervention est adaptée pour obtenir le meilleur résultat possible."
+        hexEffect="sweep"
+        tone="petrol"
       />
 
       <section className="section-pad">

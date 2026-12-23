@@ -33,7 +33,7 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent" />
           <div className="hex-bg absolute right-0 top-0 h-full w-1/3">
-            <HexLayer glow />
+            <HexLayer effect="glow" />
           </div>
           <div className="relative flex min-h-[560px] max-w-3xl flex-col justify-center px-7 py-14 text-white md:min-h-[520px] md:px-12 md:py-16 lg:min-h-[650px] lg:px-16 lg:py-20">
             <h1 className="mb-6 text-[11px] md:text-xs font-semibold md:font-bold uppercase tracking-[.26em] text-aqua">

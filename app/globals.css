@@ -74,6 +74,55 @@ body {
     opacity: 1;
   }
 }
+/* Vague : chaque hexagone s'allume brièvement à son tour, toutes les 10 s.
+   10 s divise les 30 s de hex-drift : tout est éteint quand le motif reboucle */
+.hex-sweep {
+  animation-name: hex-sweep;
+  animation-duration: 10s;
+  animation-timing-function: ease-out;
+}
+@keyframes hex-sweep {
+  0%,
+  18%,
+  100% {
+    opacity: 0;
+  }
+  4.5% {
+    opacity: var(--peak, 1);
+  }
+}
+/* Onde : part d'un hexagone et se propage, toutes les 10 s */
+.hex-pulse {
+  animation-name: hex-pulse;
+  animation-duration: 10s;
+  animation-timing-function: ease-out;
+}
+@keyframes hex-pulse {
+  0%,
+  13%,
+  100% {
+    opacity: 0;
+  }
+  3.6% {
+    opacity: var(--peak, 1);
+  }
+}
+/* Goutte : chaque hexagone du trajet s'allume brièvement, toutes les 10 s */
+.hex-trickle {
+  animation-name: hex-trickle;
+  animation-duration: 10s;
+  animation-timing-function: ease-out;
+}
+@keyframes hex-trickle {
+  0%,
+  9%,
+  100% {
+    opacity: 0;
+  }
+  2% {
+    opacity: var(--peak, 1);
+  }
+}
 .btn-arrow {
   display: inline-block;
   transition: transform 0.2s ease-out;
