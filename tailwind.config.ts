@@ -14,6 +14,7 @@ export default {
         surface: "#EDF3F3",
         petrol: "#0E2A30",
         night: "#0F1A2B",
+        graphite: "#1A1D20",
       },
       fontFamily: {
         sans: ["var(--font-figtree)", "Arial", "sans-serif"],

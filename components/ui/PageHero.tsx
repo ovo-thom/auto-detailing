@@ -1,11 +1,12 @@
 import { PaintBrushIcon } from "@heroicons/react/24/outline";
 import HexLayer, { type HexEffect } from "@/components/ui/HexLayer";
 
-export type HeroTone = "surface" | "petrol" | "night";
+export type HeroTone = "surface" | "petrol" | "night" | "graphite";
 
 const darkTones = {
   petrol: "bg-petrol",
   night: "bg-night",
+  graphite: "bg-graphite",
 };
 
 export default function PageHero({

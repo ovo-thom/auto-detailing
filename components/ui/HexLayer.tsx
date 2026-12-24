@@ -13,12 +13,14 @@ type Cell = {
   delay: number;
   // Intensité maximale (1 = pleinement allumé).
   peak?: number;
+  // Animation propre à cet hexagone, si elle diffère du reste de l'effet.
+  className?: string;
 };
 
 // Chaque effet s'éteint quand le motif reboucle (toutes les 30 s, voir
 // hex-drift dans globals.css), sinon les hexagones allumés feraient un saut.
 
-// Au hasard, quelques hexagones à la fois (cycle de 15 s).
+// Accueil : au hasard, quelques hexagones à la fois (cycle de 15 s).
 const glowingCells: Cell[] = [
   { col: 1, row: 1, hex: "a", delay: 0 },
   { col: 3, row: 3, hex: "b", delay: 1.2 },
@@ -31,41 +33,6 @@ const glowingCells: Cell[] = [
   { col: 0, row: 2, hex: "b", delay: 9.6 },
   { col: 3, row: 1, hex: "b", delay: 10.8 },
 ];
-
-// Centre d'un hexagone, en pixels dans .hex-layer.
-const center = (col: number, row: number, hex: Hex) => ({
-  x: col * 100 + (hex === "a" ? 25 : 75),
-  y: row * 88 + (hex === "a" ? 30 : 74),
-});
-
-// Tout le motif visible, pour les effets qui le parcourent entièrement.
-const allCells = Array.from({ length: 6 * 9 }, (_, i) => ({
-  col: i % 6,
-  row: Math.floor(i / 6),
-})).flatMap(({ col, row }) =>
-  (["a", "b"] as const).map((hex) => ({ col, row, hex })),
-);
-
-// Réalisations : vague diagonale de gauche à droite (cycle de 10 s).
-const sweepCells: Cell[] = allCells.map((cell) => {
-  const { x, y } = center(cell.col, cell.row, cell.hex);
-
-  return { ...cell, delay: (x + y * 0.5) / 400 };
-});
-
-// Contact : une onde part d'un hexagone et s'affaiblit en s'éloignant
-// (cycle de 10 s).
-const pulseOrigin = center(1, 2, "a");
-const pulseCells: Cell[] = allCells.map((cell) => {
-  const { x, y } = center(cell.col, cell.row, cell.hex);
-  const distance = Math.hypot(x - pulseOrigin.x, y - pulseOrigin.y);
-
-  return {
-    ...cell,
-    delay: distance / 320,
-    peak: Math.max(0.2, 1 - distance / 700),
-  };
-});
 
 // Prestations : une goutte de lumière qui ruisselle d'hexagone en hexagone,
 // en zigzag vers le bas (deux gouttes par cycle de 10 s).
@@ -93,28 +60,52 @@ const dropCells = (start: number, shiftCol: number, shiftRow: number) =>
   }));
 const trickleCells: Cell[] = [...dropCells(0, 0, 0), ...dropCells(5, 2, 1)];
 
+// Contact : un hexagone s'allume doucement, puis l'anneau de ses six voisins
+// s'éclaire en contour seulement (cycle de 10 s). Placé à gauche du motif
+// pour rester visible sur téléphone.
+const beatCells: Cell[] = [
+  { col: 0, row: 1, hex: "b", delay: 0, peak: 0.8, className: "hex-beat" },
+  ...(
+    [
+      [0, 0, "b"],
+      [0, 1, "a"],
+      [1, 1, "a"],
+      [0, 2, "a"],
+      [1, 2, "a"],
+      [0, 2, "b"],
+    ] as const
+  ).map(([col, row, hex]) => ({
+    col,
+    row,
+    hex,
+    delay: 0,
+    peak: 0.7,
+    className: "hex-ring",
+  })),
+];
+
 const effects = {
-  none: { cells: [] as Cell[], className: "" },
-  glow: { cells: glowingCells, className: "" },
-  sweep: { cells: sweepCells, className: "hex-sweep" },
-  pulse: { cells: pulseCells, className: "hex-pulse" },
-  trickle: { cells: trickleCells, className: "hex-trickle" },
+  none: [] as Cell[],
+  glow: glowingCells,
+  trickle: trickleCells.map((cell) => ({ ...cell, className: "hex-trickle" })),
+  beat: beatCells,
+  // Réalisations : un reflet glisse sur les contours (voir .hex-reflect).
+  reflect: [] as Cell[],
 };
 
 export type HexEffect = keyof typeof effects;
 
 export default function HexLayer({ effect = "none" }: { effect?: HexEffect }) {
-  const { cells, className } = effects[effect];
-
   return (
     <div aria-hidden="true" className="hex-layer">
-      {cells.map(({ col, row, hex, delay, peak }) => (
+      {effect === "reflect" && <div className="hex-reflect" />}
+      {effects[effect].map(({ col, row, hex, delay, peak, className }) => (
         <svg
           key={`${col}-${row}-${hex}`}
           width="100"
           height="88"
           viewBox="0 0 112 98"
-          className={`hex-glow ${className}`}
+          className={`hex-glow ${className ?? ""}`}
           style={
             {
               left: col * 100,

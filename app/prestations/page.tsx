@@ -24,6 +24,7 @@ export default function Prestations() {
         accent="des prix transparents."
         text="Choisissez la formule adaptée à votre véhicule. Les prestations peuvent être ajustées selon l'état de votre habitacle et vos besoins."
         hexEffect="trickle"
+        tone="graphite"
       />
 
       <section className="section-pad">

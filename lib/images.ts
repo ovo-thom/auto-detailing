@@ -1,6 +1,6 @@
 export const homeImages = {
   hero: "/images/audi_cockpit.webp",
-  workMethodImage: "/images/apres_cockpit_cadre.webp",
+  ownerImage: "/images/me-detailing.jpeg",
   comparisons: [
     {
       label: "Golf 8 · Habitacle avant",

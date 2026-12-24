@@ -30,7 +30,7 @@ export default function Realisations() {
           </>
         }
         text="Découvrez quelques transformations réalisées sur des véhicules aux états et besoins différents. Chaque intervention est adaptée pour obtenir le meilleur résultat possible."
-        hexEffect="sweep"
+        hexEffect="reflect"
         tone="petrol"
       />
 

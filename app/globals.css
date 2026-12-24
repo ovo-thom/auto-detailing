@@ -74,36 +74,72 @@ body {
     opacity: 1;
   }
 }
-/* Vague : chaque hexagone s'allume brièvement à son tour, toutes les 10 s.
-   10 s divise les 30 s de hex-drift : tout est éteint quand le motif reboucle */
-.hex-sweep {
-  animation-name: hex-sweep;
-  animation-duration: 10s;
-  animation-timing-function: ease-out;
+/* Reflet : une bande de lumière glisse en diagonale et n'éclaire que les
+   contours, toutes les 10 s. Hors champ à 0 % et dès 35 % : invisible quand
+   le motif reboucle (hex-drift). */
+.hex-reflect {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='88' viewBox='0 0 112 98'%3E%3Cpath d='M28 1 55 17v32L28 65 1 49V17Z' fill='none' stroke='%2310C7C3' stroke-opacity='1' stroke-width='1.5'/%3E%3Cpath d='M84 50 111 66v32L84 114 57 98V66Z' fill='none' stroke='%2310C7C3' stroke-opacity='1' stroke-width='1.5'/%3E%3Cpath d='M84 -48 111 -32V0L84 16 57 0V-32Z' fill='none' stroke='%2310C7C3' stroke-opacity='1' stroke-width='1.5'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 0 3px rgba(16, 199, 195, 0.8));
+  -webkit-mask-image: linear-gradient(
+    115deg,
+    transparent 42%,
+    #000 50%,
+    transparent 58%
+  );
+  mask-image: linear-gradient(
+    115deg,
+    transparent 42%,
+    #000 50%,
+    transparent 58%
+  );
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: hex-reflect 10s ease-in-out infinite;
 }
-@keyframes hex-sweep {
+@keyframes hex-reflect {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  35%,
+  100% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+/* Battement : un hexagone s'allume doucement, puis un anneau de contours
+   s'éclaire autour de lui, toutes les 10 s */
+.hex-beat {
+  animation-name: hex-beat;
+  animation-duration: 10s;
+}
+@keyframes hex-beat {
   0%,
-  18%,
+  40%,
   100% {
     opacity: 0;
   }
-  4.5% {
+  15% {
     opacity: var(--peak, 1);
   }
 }
-/* Onde : part d'un hexagone et se propage, toutes les 10 s */
-.hex-pulse {
-  animation-name: hex-pulse;
+.hex-ring {
+  fill: none;
+  animation-name: hex-ring;
   animation-duration: 10s;
-  animation-timing-function: ease-out;
 }
-@keyframes hex-pulse {
+@keyframes hex-ring {
   0%,
-  13%,
+  12%,
+  48%,
   100% {
     opacity: 0;
   }
-  3.6% {
+  24% {
     opacity: var(--peak, 1);
   }
 }
@@ -164,6 +200,7 @@ body {
   }
   .hex-layer,
   .hex-glow,
+  .hex-reflect,
   .water-shine:after {
     animation: none;
   }

@@ -111,15 +111,15 @@ export default function Home() {
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <Reveal className="relative">
             <Image
-              src={img.workMethodImage}
-              alt="Habitacle propre d’une Volkswagen Golf 8 après nettoyage intérieur"
-              width={457}
-              height={487}
+              src={img.ownerImage}
+              alt="Thomas, fondateur de Flow Detailing, en plein nettoyage intérieur d’une voiture"
+              width={1628}
+              height={2048}
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="
-            aspect-[4/5] w-full rounded-[2.5rem] object-cover
+            aspect-[4/5] w-full rounded-[2.5rem] object-cover brightness-[.85]
             min-[600px]:h-[440px] min-[500px]:aspect-auto
-            min-[600px]:object-[center_45%]
+            min-[600px]:object-[center_30%]
             lg:h-auto lg:aspect-[4/5]
             "
             />
@@ -136,19 +136,19 @@ export default function Home() {
             <SectionTitle
               eyebrow="Pourquoi Flow Detailing"
               title="De la patience. De la précision."
-              text="Chaque véhicule est nettoyé avec le même soin, qu'il s'agisse d'une citadine, d'un SUV ou d'un utilitaire. J'utilise des produits adaptés à chaque surface et je prends le temps nécessaire pour obtenir un résultat propre et durable."
+              text="Moi, c’est Thomas. Les voitures sont une passion de toujours, et j’ai la manie du travail bien fait : Flow Detailing, c’est la rencontre des deux. Après une formation certifiante, j’en ai fait mon métier. Quand vous me confiez votre voiture, je la traite comme si c’était la mienne. Je prends le temps, je ne laisse rien au hasard, pour que vous retrouviez cette sensation de voiture neuve en ouvrant la portière."
             />
             <div className="mt-9 grid grid-cols-2 gap-6 border-t border-black/10 pt-7">
               <div>
-                <b className="font-display text-lg">Produits adaptés</b>
+                <b className="font-display text-lg">Le sens du détail</b>
                 <p className="mt-2 text-sm text-black/60">
-                  Des produits adaptés à chaque matériau.
+                  Jusque dans les recoins qu’on ne voit pas.
                 </p>
               </div>
               <div>
-                <b className="font-display text-lg">Résultat durable</b>
+                <b className="font-display text-lg">Un seul interlocuteur</b>
                 <p className="mt-2 text-sm text-black/60">
-                  Une finition soignée à chaque intervention
+                  C’est moi, du premier message à la remise des clés.
                 </p>
               </div>
             </div>
