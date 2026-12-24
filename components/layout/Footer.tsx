@@ -13,7 +13,7 @@ export default function Footer() {
               alt="Flow Detailing"
               width={200}
               height={70}
-              className="h-14 w-auto"
+              className="h-12 w-auto"
             />
           </div>
           <p className="mt-4 max-w-xs text-sm leading-6 text-white/55">

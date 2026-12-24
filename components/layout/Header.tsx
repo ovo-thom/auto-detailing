@@ -20,7 +20,7 @@ export default function Header() {
             alt="Flow Detailing"
             width={160}
             height={48}
-            className="h-9 w-auto md:h-11 xl:h-12"
+            className="h-8 w-auto md:h-10 xl:h-[42px]"
             priority
           />
         </Link>
