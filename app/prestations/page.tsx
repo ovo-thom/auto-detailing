@@ -9,6 +9,29 @@ import {
   pricingVehicleSizes,
 } from "@/lib/pricing";
 
+const materials = [
+  {
+    name: "Cuir",
+    hook: "Un cuir qui brille est un cuir encrassé.",
+    text: "Je le nettoie en douceur pour lui rendre son aspect mat d’origine. Une protection appliquée au tampon l’aide ensuite à rester souple plus longtemps.",
+  },
+  {
+    name: "Tissu",
+    hook: "Une tache qu’on ne voit plus n’est pas forcément partie.",
+    text: "Je shampouine les sièges et les tapis en profondeur pour déloger la saleté incrustée. Une imperméabilisation peut ensuite l’aider à mieux résister aux prochaines taches.",
+  },
+  {
+    name: "Alcantara",
+    hook: "Une matière douce, mais exigeante.",
+    text: "Je le nettoie avec un produit adapté et des gestes délicats, sans le détremper. Il garde son toucher velouté.",
+  },
+  {
+    name: "Plastiques",
+    hook: "Propre ne veut pas dire brillant.",
+    text: "Je les nettoie pour leur rendre leur aspect d’origine. Une protection peut ensuite les préserver, sans effet gras qui attire la poussière.",
+  },
+];
+
 export const metadata = pageMetadata({
   title: "Tarifs nettoyage intérieur voiture à Saint-Nicolas",
   description: `Formules de nettoyage intérieur à Saint-Nicolas, près de Liège, à partir de ${pricingPlans[0].price} € : aspiration, injection-extraction, sièges et détachage. Options à la carte.`,
@@ -130,63 +153,60 @@ export default function Prestations() {
                 ))}
               </div>
             </Reveal>
+          </div>
+        </div>
+      </section>
 
-            <Reveal className="mt-14 rounded-[2rem] border border-black/10 bg-surface px-8 py-8 md:px-12 md:py-12">
-              <div className="grid gap-6 md:gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-                <div>
-                  <p className="eyebrow before:hidden">Le soin du détail</p>
+      <section className="section-pad bg-surface">
+        <div className="container-site">
+          <div className="mx-auto max-w-6xl">
+            <Reveal className="max-w-2xl">
+              <p className="eyebrow before:hidden">Le soin du détail</p>
+              <h2 className="display text-3xl sm:text-4xl lg:text-5xl">
+                Chaque matériau a ses règles.
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-black/60 sm:text-base">
+                J&apos;utilise des produits professionnels Koch-Chemie, choisis
+                pour chaque surface.
+              </p>
+            </Reveal>
 
-                  <h3 className="font-display text-2xl font-bold leading-tight md:text-4xl">
-                    Bien plus qu&apos;un simple nettoyage.
-                  </h3>
-                </div>
-                <div>
-                  <p className="max-w-lg text-sm leading-6 text-black/60 md:text-base md:leading-7">
-                    Chaque prestation est réalisée avec soin, en prenant le
-                    temps nécessaire pour traiter votre véhicule jusque dans les
-                    détails. J&apos;utilise des produits professionnels adaptés
-                    aux différentes surfaces de l&apos;habitacle : plastiques,
-                    textiles, cuir ou Alcantara. Chaque matériau est traité avec
-                    une méthode adaptée afin d&apos;éliminer efficacement les
-                    saletés tout en respectant les surfaces. L&apos;objectif
-                    n&apos;est pas simplement de donner un coup de propre, mais
-                    d&apos;obtenir un intérieur réellement nettoyé, soigné et
-                    agréable à retrouver.
-                  </p>
-
-                  <div className="mt-8 grid gap-6 border-t border-black/10 pt-7 sm:grid-cols-3">
-                    <div>
-                      <p className="font-display font-bold">
-                        Produits professionnels
-                      </p>
-
-                      <p className="mt-1 text-sm leading-6 text-black/60">
-                        Adaptés à chaque surface.
-                      </p>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {materials.map((m, i) => (
+                <Reveal key={m.name} delay={i * 100}>
+                  <article className="group flex h-full flex-col rounded-[2rem] border border-black/10 bg-white p-7 transition-colors duration-300 hover:border-aqua">
+                    <div className="flex items-center gap-3">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 56 64"
+                        className="h-6 w-6 shrink-0 text-aqua-dark transition-colors duration-300 group-hover:text-aqua"
+                      >
+                        <path
+                          d="M28 2 54 17v30L28 62 2 47V17Z"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        />
+                      </svg>
+                      <h3 className="font-display text-xl font-bold">
+                        {m.name}
+                      </h3>
                     </div>
+                    <p className="mt-5 font-semibold leading-6">{m.hook}</p>
+                    <p className="mt-3 text-sm leading-6 text-black/60">
+                      {m.text}
+                    </p>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
 
-                    <div>
-                      <p className="font-display font-bold">
-                        Méthodes adaptées
-                      </p>
-
-                      <p className="mt-1 text-sm leading-6 text-black/60">
-                        Textile, cuir, Alcantara et plastiques.
-                      </p>
-                    </div>
-
-                    <div>
-                      <p className="font-display font-bold">
-                        Travail minutieux
-                      </p>
-
-                      <p className="mt-1 text-sm leading-6 text-black/60">
-                        Une attention portée jusque dans les moindres détails.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <Reveal>
+              <p className="mt-8 max-w-2xl text-sm leading-7 text-black/60 sm:text-base">
+                Chaque prestation peut s&apos;adapter : dites-moi ce dont votre
+                voiture a besoin, et on compose ensemble la formule qui vous
+                convient.
+              </p>
             </Reveal>
           </div>
         </div>

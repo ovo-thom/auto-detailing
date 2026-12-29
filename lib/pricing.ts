@@ -59,8 +59,8 @@ export const pricingPlans: PricingPlan[] = [
 
 export const pricingVehicleSizes = [
   ["Citadine / compacte", "Prix de base"],
-  ["Break / SUV", "+15 €"],
-  ["Monospace / utilitaire", "+30 €"],
+  ["Break / SUV / monospace", "+15 €"],
+  ["7 places / utilitaire", "Prix sur demande"],
 ];
 
 export const pricingOptions = [
@@ -68,6 +68,8 @@ export const pricingOptions = [
   ["Poils d’animaux", "dès 20€"],
   ["Nettoyage d'un siège seul", "dès 25€"],
   ["Nettoyage du coffre seul", "dès 25€"],
+  ["Protection des plastiques", "15€"],
+  ["Imperméabilisation des tissus", "20€"],
 ];
 
 export const pricingFaq = [
